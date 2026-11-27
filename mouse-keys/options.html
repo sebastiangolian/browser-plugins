@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mouse Keys settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Mouse Keys</h1>
+      <p class="hint">
+        Each site group lists the sites it applies to, which mouse buttons send which key there,
+        and which keys double-click the video there.
+        Site patterns, one per line:
+        <code>example.com</code> – exact host ·
+        <code>localhost:8124</code> – host with port ·
+        <code>*.example.com</code> – domain with subdomains ·
+        <code>github.com/my-org/*</code> – host and path (<code>*</code> matches anything).
+        If a page matches several groups, the first group with that button wins.
+      </p>
+      <p class="hint">
+        The key is sent to the clicked element as a script-generated event. It works with sites
+        that handle keys in JavaScript (players, slides, editors, games), but it does not trigger
+        browser shortcuts or built-in behaviour such as scrolling the page with Space.
+      </p>
+
+      <div id="rules"></div>
+      <button type="button" id="add-rule">+ Add site group</button>
+
+      <footer>
+        <button type="button" id="save" class="primary">Save</button>
+        <span id="status" role="status"></span>
+      </footer>
+    </main>
+
+    <template id="rule-card">
+      <section class="rule">
+        <div class="rule-header">
+          <h2>Site group</h2>
+          <button type="button" class="remove-rule">Remove group</button>
+        </div>
+        <label class="field-label">Sites</label>
+        <textarea class="sites" rows="3" spellcheck="false" placeholder="*.example.com"></textarea>
+        <label class="field-label">Mouse → key</label>
+        <div class="bindings"></div>
+        <button type="button" class="add-binding">+ Add button</button>
+        <label class="field-label">Key → mouse</label>
+        <p class="hint">
+          The key no longer does what it did on these sites (e.g. Space stops pausing the player)
+          and double-clicks the largest video on the page instead. It keeps working normally in text fields.
+        </p>
+        <div class="key-bindings"></div>
+        <button type="button" class="add-key-binding">+ Add key</button>
+      </section>
+    </template>
+
+    <template id="binding-row">
+      <div class="binding-row">
+        <select class="trigger"></select>
+        <span class="arrow">→</span>
+        <input type="text" class="key" readonly placeholder="Click here and press a key" />
+        <button type="button" class="remove" title="Remove">✕</button>
+      </div>
+    </template>
+
+    <template id="key-binding-row">
+      <div class="key-binding-row">
+        <input type="text" class="key" readonly placeholder="Click here and press a key" />
+        <span class="arrow">→</span>
+        <select class="action"></select>
+        <button type="button" class="remove" title="Remove">✕</button>
+      </div>
+    </template>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Mouse Keys",
+  "version": "1.0.0",
+  "description": "Turns mouse buttons into keyboard keys, and keys into a double click on the video, on chosen websites.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "Mouse Keys settings"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["match.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["page.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mouse-keys@sebastiangolian",
+      "strict_min_version": "128.0"
+    }
+  }
+}

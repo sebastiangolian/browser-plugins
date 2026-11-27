@@ -37,6 +37,7 @@ git config core.hooksPath .githooks
 
 - [links-bar](links-bar/) – shows a bar with your own links at the top of selected websites.
 - [break-timer](break-timer/) – work/break rhythm timer (45 / 15 min by default) with break reminders.
+- [mouse-keys](mouse-keys/) – turns mouse buttons into keyboard keys, and keys into a double click on the video (e.g. `Space` → skip 10 s), on chosen websites.
 
 ## License
 
